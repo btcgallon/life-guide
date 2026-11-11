@@ -1,0 +1,11 @@
+# 本机运行/测试产物，不进仓库
+_shots/
+node_modules/
+.env
+.env.local
+*.log
+
+# 系统垃圾
+Thumbs.db
+.DS_Store
+desktop.ini

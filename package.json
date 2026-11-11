@@ -1,0 +1,16 @@
+{
+  "name": "life-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "把两本循证生活指南做成离线单文件网页：先查书，再分层给结论和忠告。",
+  "scripts": {
+    "build": "node _src/build_kb.mjs && node _src/build_single.mjs",
+    "build:single": "node _src/build_single.mjs",
+    "serve": "node server.mjs",
+    "test": "node _src/test_cdp.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

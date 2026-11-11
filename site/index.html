@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081426">
+<title>人生指南 · 离线查账版</title>
+<meta name="description" content="两本循证生活指南的离线知识库：671 条可浏览可检索；贴入自己的 API Key 后，用书里的条目帮你算清一件事值不值，分层给结论和忠告。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312324f'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23e3b668' font-family='serif'%3E书%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#" data-view="home">
+      <b>人生指南</b><small>离线查账版 · 671 条</small>
+    </a>
+    <nav id="nav">
+      <button data-view="home">诊断</button>
+      <button data-view="browse">条目浏览</button>
+      <button data-view="longer">延寿参考</button>
+      <button data-view="settings">设置</button>
+      <button class="gbtn" id="gbtn">模型 · 未配置</button>
+    </nav>
+  </div>
+</header>
+<main id="app" aria-live="polite"></main>
+<noscript>
+  <div class="noscript">
+    这个页面需要 JavaScript。请用 <b>Chrome / Edge</b> 打开；iPhone「文件」App 的预览不执行脚本，请用浏览器打开。
+  </div>
+</noscript>
+<footer id="foot">
+  <div class="foot-in">
+    正文来自 <b>HowToLiveBetter</b>《高性价比人生指南》（CC BY 4.0，已改写为结构化条目）与 <b>HowToLiveLonger</b>《程序员延寿指南》（Unlicense）。
+    本页只做检索与转述，不构成医疗、法律或投资建议；急症先打 120/119，有自杀念头先打 12356。
+  </div>
+</footer>
+<script src="kb.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
