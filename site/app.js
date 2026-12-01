@@ -9,7 +9,8 @@ const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const app = $("#app");
 const fileProtocol = location.protocol === "file:";
-const PROXY = fileProtocol ? "" : location.origin;
+const HOSTED = /\.github\.io$/i.test(location.hostname);   // 公网静态托管：没有本机 /api/proxy
+const PROXY = (fileProtocol || HOSTED) ? "" : location.origin;
 const TODAY = new Date().toISOString().slice(0, 10);
 
 /* ================= 工具 ================= */
@@ -53,11 +54,11 @@ const LS_KEY = "lifeguide.key.v1";
 let memoryKey = "";
 
 function loadCfg() {
-  const dflt = { provider: "silicon", model: "", base: "", remember: false, proxy: !fileProtocol };
+  const dflt = { provider: "silicon", model: "", base: "", remember: false, proxy: !fileProtocol && !!PROXY };
   let v = dflt;
   try { v = Object.assign(dflt, JSON.parse(localStorage.getItem(LS_CFG) || "{}")); } catch (e) { }
   /* 转发不暴露成设置项：用本机服务（http）打开时自动转发，双击文件时直连 */
-  v.proxy = !fileProtocol;
+  v.proxy = !fileProtocol && !!PROXY;
   return v;
 }
 let CFG = loadCfg();
